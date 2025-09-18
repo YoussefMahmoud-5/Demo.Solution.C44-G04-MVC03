@@ -4,8 +4,8 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
-using Demo.BusinessLogic.DataTrasferObjects;
-using Demo.DataAccess.Models;
+using Demo.BusinessLogic.DataTrasferObjects.Department;
+using Demo.DataAccess.Models.DepartmentModule;
 
 namespace Demo.BusinessLogic.Factories
 {

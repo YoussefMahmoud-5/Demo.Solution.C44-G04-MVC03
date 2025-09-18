@@ -1,6 +1,6 @@
-﻿using Demo.DataAccess.Models;
+﻿using Demo.DataAccess.Models.DepartmentModule;
 
-namespace Demo.DataAccess.Repositories
+namespace Demo.DataAccess.Repositories.interfaces
 {
     public interface IDepartmentRepository
     {

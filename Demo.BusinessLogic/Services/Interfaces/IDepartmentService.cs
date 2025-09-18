@@ -1,6 +1,6 @@
-﻿using Demo.BusinessLogic.DataTrasferObjects;
+﻿using Demo.BusinessLogic.DataTrasferObjects.Department;
 
-namespace Demo.BusinessLogic.Services
+namespace Demo.BusinessLogic.Services.Interfaces
 {
     public interface IDepartmentService
     {

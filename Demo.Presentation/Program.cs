@@ -1,6 +1,10 @@
-using Demo.BusinessLogic.Services;
+using Demo.BusinessLogic.Profiles;
+using Demo.BusinessLogic.Services.Classes;
+using Demo.BusinessLogic.Services.Interfaces;
 using Demo.DataAccess.Data.Contexts;
-using Demo.DataAccess.Repositories;
+using Demo.DataAccess.Repositories.classes;
+using Demo.DataAccess.Repositories.interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace Demo.Presentation
 {
@@ -10,11 +14,17 @@ namespace Demo.Presentation
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            #region Add services to the container
             // Add services to the container.
             builder.Services.AddControllersWithViews();
-            builder.Services.AddScoped<IDepartmentService , DepartmentService>();
-            builder.Services.AddScoped<IDepartmentRepository , DepartmentRepository>();
-            builder.Services.AddScoped<ApplicationDbContext>();
+            builder.Services.AddScoped<IDepartmentService, DepartmentService>();
+            builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
+            builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+            builder.Services.AddScoped<IEmployeeService, EmployeeService>();
+            builder.Services.AddAutoMapper(M => M.AddProfile(new MappingProfiles()));
+            #endregion
+            builder.Services.AddDbContext<ApplicationDbContext>(options =>
+            options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             var app = builder.Build();
 

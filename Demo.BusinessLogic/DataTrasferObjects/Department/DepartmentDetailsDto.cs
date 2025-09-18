@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Demo.DataAccess.Models;
 
-namespace Demo.BusinessLogic.DataTrasferObjects
+namespace Demo.BusinessLogic.DataTrasferObjects.Department
 {
     public class DepartmentDetailsDto
     {

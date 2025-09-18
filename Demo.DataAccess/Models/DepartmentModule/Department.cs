@@ -5,8 +5,9 @@ using System.Net.NetworkInformation;
 using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
+using Demo.DataAccess.Models.Shared;
 
-namespace Demo.DataAccess.Models
+namespace Demo.DataAccess.Models.DepartmentModule
 {
     public class Department : BaseEntity
     {
