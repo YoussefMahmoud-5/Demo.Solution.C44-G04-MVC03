@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 using Demo.DataAccess.Data.Contexts;
@@ -30,9 +31,13 @@ namespace Demo.DataAccess.Repositories.classes
         {
             if (withTracking)
             {
-                return _applicationContext.Set<TEntity>().Where(T => T.IsDelete != false).ToList();
+                return _applicationContext.Set<TEntity>().Where(T => T.IsDelete != true).ToList();
             }
-            return _applicationContext.Set<TEntity>().Where(T => T.IsDelete != false).AsNoTracking().ToList();
+            return _applicationContext.Set<TEntity>().Where(T => T.IsDelete != true).AsNoTracking().ToList();
+        }
+        public IEnumerable<TResult> GetAll<TResult>(Expression<Func<TEntity, TResult>> selector)
+        {
+            return _applicationContext.Set<TEntity>().Where(E => E.IsDelete != true).Select(selector).ToList();
         }
         // Add
         public int Add(TEntity entity)

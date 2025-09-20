@@ -24,8 +24,17 @@ namespace Demo.BusinessLogic.Services.Classes
         }
         public IEnumerable<EmployeeDto> GetAllEmployees(bool withTracking = false)
         {
+            ///var employees = _employeeRepository.GetAll(E => new EmployeeDto()
+            ///{
+            ///    Id = E.Id,
+            ///    Name = E.Name,
+            ///    Age = E.Age,
+            ///    Salary = E.Salary
+            ///}).Where(E => E.Age>24);
+            ///return employees;
+
             var employees = _employeeRepository.GetAll(withTracking);
-            var employeetoReturn = _mapper.Map<IEnumerable<Employee>,IEnumerable<EmployeeDto>>(employees);
+            var employeetoReturn = _mapper.Map<IEnumerable<Employee>, IEnumerable<EmployeeDto>>(employees);
             ///var employeetoReturn = employees.Select(E => new EmployeeDto(){
             ///    Id=E.Id,
             ///    Name=E.Name,
