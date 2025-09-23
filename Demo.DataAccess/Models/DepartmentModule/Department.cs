@@ -5,6 +5,7 @@ using System.Net.NetworkInformation;
 using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
+using Demo.DataAccess.Models.EmployeeModule;
 using Demo.DataAccess.Models.Shared;
 
 namespace Demo.DataAccess.Models.DepartmentModule
@@ -14,5 +15,6 @@ namespace Demo.DataAccess.Models.DepartmentModule
         public string Name { get; set; } = null!;
         public string Code { get; set; } = null!;
         public string? Description { get; set; }
+        public virtual ICollection<Employee> Employees { get; set; } = new HashSet<Employee>();
     }
 }

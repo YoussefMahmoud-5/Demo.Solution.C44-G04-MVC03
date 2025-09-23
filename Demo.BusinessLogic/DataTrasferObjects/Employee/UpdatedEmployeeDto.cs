@@ -12,7 +12,6 @@ namespace Demo.BusinessLogic.DataTrasferObjects.Employee
     public class UpdatedEmployeeDto
     {
         public int Id { get; set; }
-
         [Required]
         [MaxLength(50, ErrorMessage = "Name Should Be less than 50 char")]
         [MinLength(3, ErrorMessage = "Name should Be at Least 3 char")]
@@ -36,5 +35,6 @@ namespace Demo.BusinessLogic.DataTrasferObjects.Employee
         public Gender Gender { get; set; }
         [Display(Name = "Employee Type")]
         public EmployeeType EmployeeType { get; set; }
+        public int? DepartmentId { get; set; }
     }
 }

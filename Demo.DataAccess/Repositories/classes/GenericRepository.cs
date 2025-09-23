@@ -39,6 +39,10 @@ namespace Demo.DataAccess.Repositories.classes
         {
             return _applicationContext.Set<TEntity>().Where(E => E.IsDelete != true).Select(selector).ToList();
         }
+        public IEnumerable<TEntity> GetAll(Expression<Func<TEntity,bool>> predicate)
+        {
+            return _applicationContext.Set<TEntity>().Where(predicate).ToList();
+        }
         // Add
         public int Add(TEntity entity)
         {
@@ -57,5 +61,6 @@ namespace Demo.DataAccess.Repositories.classes
             _applicationContext.Set<TEntity>().Remove(entity);
             return _applicationContext.SaveChanges();
         }
+
     }
 }

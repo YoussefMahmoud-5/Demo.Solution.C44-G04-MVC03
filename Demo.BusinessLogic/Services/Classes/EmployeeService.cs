@@ -22,7 +22,7 @@ namespace Demo.BusinessLogic.Services.Classes
             _employeeRepository = employeeRepository;
             _mapper = mapper;
         }
-        public IEnumerable<EmployeeDto> GetAllEmployees(bool withTracking = false)
+        public IEnumerable<EmployeeDto> GetAllEmployees(string? SearchName, bool withTracking = false)
         {
             ///var employees = _employeeRepository.GetAll(E => new EmployeeDto()
             ///{
@@ -33,8 +33,17 @@ namespace Demo.BusinessLogic.Services.Classes
             ///}).Where(E => E.Age>24);
             ///return employees;
 
-            var employees = _employeeRepository.GetAll(withTracking);
-            var employeetoReturn = _mapper.Map<IEnumerable<Employee>, IEnumerable<EmployeeDto>>(employees);
+            //var employees = _employeeRepository.GetAll(withTracking);
+            IEnumerable<Employee> employees;
+            if (string.IsNullOrWhiteSpace(SearchName))
+            {
+                 employees = _employeeRepository.GetAll(withTracking);
+            }
+            else
+            {
+                 employees = _employeeRepository.GetAll(E => E.Name.ToLower().Contains(SearchName.ToLower()));
+            }
+                var employeetoReturn = _mapper.Map<IEnumerable<Employee>, IEnumerable<EmployeeDto>>(employees);
             ///var employeetoReturn = employees.Select(E => new EmployeeDto(){
             ///    Id=E.Id,
             ///    Name=E.Name,

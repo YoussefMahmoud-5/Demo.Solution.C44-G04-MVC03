@@ -22,6 +22,8 @@ namespace Demo.Presentation.Controllers
         }
         public IActionResult Index()
         {
+            ViewData["Message"] =new DepartmentDto() { Name = "Hello From View Date" };
+            ViewBag.Message=new DepartmentDto() { Name = "Hello From View Bag" };
             var department = _departmentService.GetAll();
             return View(department);
         }
@@ -34,24 +36,31 @@ namespace Demo.Presentation.Controllers
         }
 
         [HttpPost]
-        public IActionResult Create(CreateDepartmentDto departmentDto)
+        public IActionResult Create(DepartmentViewModel departmentVM)
         {
             if (!ModelState.IsValid)
             {
-                return View(departmentDto);
+                return View(departmentVM);
             }
             string message = string.Empty;
             try
             {
+                var departmentDto = new CreateDepartmentDto()
+                {
+                    Name = departmentVM.Name,
+                    Code = departmentVM.Code,
+                    Description = departmentVM.Description,
+                    DateOfCreate = departmentVM.DateOfCreate
+                };
                 var result = _departmentService.AddDepartment(departmentDto);
                 if (result > 0)
-                    return RedirectToAction(nameof(Index));
+                    message = "Department Created Successfully :)";
                 else
                 {
-                    message = "Department Cann't be Created";
-                    ModelState.AddModelError(string.Empty, message);
-                    return View(departmentDto);
+                    message = "Department Cann't be Created Now , try again later ):";
                 }
+                TempData["Message"] = message;
+                return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
             {
@@ -59,7 +68,7 @@ namespace Demo.Presentation.Controllers
                 if (_env.IsDevelopment())
                 {
                     message = ex.Message;
-                    return View(departmentDto);
+                    return View(departmentVM);
                 }
                 else
                 {

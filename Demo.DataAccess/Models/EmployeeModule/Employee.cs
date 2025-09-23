@@ -1,4 +1,5 @@
 ﻿using System.Runtime;
+using Demo.DataAccess.Models.DepartmentModule;
 using Demo.DataAccess.Models.Shared;
 using Microsoft.EntityFrameworkCore.Metadata.Conventions;
 
@@ -18,5 +19,8 @@ namespace Demo.DataAccess.Models.EmployeeModule
         public Gender Gender { get; set; }
         //EmployeeType ==> [PartTime , FullTime]
         public EmployeeType EmployeeType { get; set; }
+
+        public int? DepartmentId { get; set; }
+        public virtual Department? Department { get; set; }
     }
 }

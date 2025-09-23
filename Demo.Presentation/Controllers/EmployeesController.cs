@@ -1,7 +1,9 @@
 ﻿using Demo.BusinessLogic.DataTrasferObjects.Employee;
 using Demo.BusinessLogic.Services.Interfaces;
+using Demo.DataAccess.Models.DepartmentModule;
 using Demo.DataAccess.Models.EmployeeModule;
 using Demo.DataAccess.Models.Shared;
+using Demo.Presentation.ViewModels.Employees;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Demo.Presentation.Controllers
@@ -11,16 +13,19 @@ namespace Demo.Presentation.Controllers
         private readonly IEmployeeService _employeeService;
         private readonly ILogger _logger;
         private readonly IWebHostEnvironment _env;
+        private readonly IDepartmentService departmentService;
 
         public EmployeesController(IEmployeeService employeeService,
                                    ILogger<EmployeesController> logger,
-                                   IWebHostEnvironment env)
+                                   IWebHostEnvironment env,
+                                   IDepartmentService departmentService)
         {
             _employeeService = employeeService;
             _logger = logger;
             _env = env;
+            this.departmentService = departmentService;
         }
-        public IActionResult Index()
+        public IActionResult Index(string? SearchName)
         {
             var employees = _employeeService.GetAllEmployees();
             return View(employees);
@@ -30,16 +35,31 @@ namespace Demo.Presentation.Controllers
         [HttpGet]
         public IActionResult Create()
         {
+            ViewData["Departments"] = departmentService.GetAll();
             return View();
         }
 
         [HttpPost]
-        public IActionResult Create(CreatedEmployeeDto employeeDto)
+        public IActionResult Create(CreateEditViewModel employeeVM)
         {
             if (ModelState.IsValid)
             {
                 try
                 {
+                    var employeeDto = new CreatedEmployeeDto()
+                    {
+                        Name = employeeVM.Name,
+                        IsActive = employeeVM.IsActive,
+                        PhoneNumber = employeeVM.PhoneNumber,
+                        Address = employeeVM.Address,
+                        Email = employeeVM.Email,
+                        Age = employeeVM.Age,
+                        EmployeeType = employeeVM.EmployeeType,
+                        Gender = employeeVM.Gender,
+                        HiringDate = employeeVM.HiringDate,
+                        Salary = employeeVM.Salary,
+                        DepartmentId = employeeVM.DepartmentId
+                    };
                     var result = _employeeService.CreateEmployee(employeeDto);
                     if (result > 0)
                         return RedirectToAction(nameof(Index));
@@ -54,7 +74,7 @@ namespace Demo.Presentation.Controllers
 
                 }
             }
-            return View(employeeDto);
+            return View(employeeVM);
         } 
         #endregion
 
@@ -75,9 +95,8 @@ namespace Demo.Presentation.Controllers
             if (id is null) return BadRequest();
             var employee = _employeeService.GetEmployeeById(id.Value);
             if (employee is null) return NotFound();
-            return View(new UpdatedEmployeeDto()
+            return View(new CreateEditViewModel()
             {
-                Id = id.Value,
                 Name = employee.Name,
                 Address = employee.Address,
                 PhoneNumber = employee.PhoneNumber,
@@ -87,18 +106,34 @@ namespace Demo.Presentation.Controllers
                 Salary = employee.Salary,
                 HiringDate = employee.HiringDate,
                 Gender = Enum.Parse<Gender>(employee.Gender),
-                EmployeeType = Enum.Parse<EmployeeType>(employee.EmployeeType)
+                EmployeeType = Enum.Parse<EmployeeType>(employee.EmployeeType),
+                DepartmentId = employee.DepartmentId
             });
         }
 
         [HttpPost]
-        public IActionResult Edit([FromRoute] int? id, UpdatedEmployeeDto employeeDto)
+        public IActionResult Edit([FromRoute] int? id, CreateEditViewModel employeeVM)
         {
-            if (id is null || id != employeeDto.Id) return BadRequest();
+            if (id is null ) return BadRequest();
             if (ModelState.IsValid)
             {
                 try
                 {
+                    var employeeDto = new UpdatedEmployeeDto()
+                    {
+                        Id = id.Value,
+                        Name = employeeVM.Name,
+                        Address = employeeVM.Address,
+                        Age = employeeVM.Age,
+                        PhoneNumber= employeeVM.PhoneNumber,
+                        Email = employeeVM.Email,
+                        EmployeeType = employeeVM.EmployeeType,
+                        Gender = employeeVM.Gender,
+                        Salary = employeeVM.Salary,
+                        IsActive= employeeVM.IsActive,
+                        HiringDate= employeeVM.HiringDate,
+                        DepartmentId = employeeVM.DepartmentId
+                    };
                     var result = _employeeService.UpdateEmployee(employeeDto);
                     if (result > 0)
                         return RedirectToAction(nameof(Index));
@@ -114,7 +149,7 @@ namespace Demo.Presentation.Controllers
 
                 }
             }
-            return View(employeeDto);
+            return View(employeeVM);
 
 
         } 

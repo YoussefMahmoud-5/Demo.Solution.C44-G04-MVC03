@@ -1,4 +1,7 @@
-﻿using System.Reflection.Metadata.Ecma335;
+﻿using System.ComponentModel.DataAnnotations;
+using System.Reflection.Metadata.Ecma335;
+using System.Runtime;
+using System.Runtime.InteropServices;
 
 namespace Demo.BusinessLogic.DataTrasferObjects.Employee
 {
@@ -19,5 +22,9 @@ namespace Demo.BusinessLogic.DataTrasferObjects.Employee
         public DateTime? CreatedOn { get; set; }
         public int LastModifiedBy { get; set; }
         public DateTime LastModifiedon { get; set; }
+
+        public int? DepartmentId { get; set; }
+        [Display(Name="Department")]
+        public string? DepartmentName { get; set; }
     }
 }
