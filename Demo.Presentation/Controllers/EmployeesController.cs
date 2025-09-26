@@ -25,9 +25,9 @@ namespace Demo.Presentation.Controllers
             _env = env;
             this.departmentService = departmentService;
         }
-        public IActionResult Index(string? SearchName)
+        public IActionResult Index(string? EmployeeSearchName)
         {
-            var employees = _employeeService.GetAllEmployees();
+            var employees = _employeeService.GetAllEmployees(EmployeeSearchName);
             return View(employees);
         }
 
@@ -58,7 +58,8 @@ namespace Demo.Presentation.Controllers
                         Gender = employeeVM.Gender,
                         HiringDate = employeeVM.HiringDate,
                         Salary = employeeVM.Salary,
-                        DepartmentId = employeeVM.DepartmentId
+                        DepartmentId = employeeVM.DepartmentId,
+                        Image = employeeVM.Image
                     };
                     var result = _employeeService.CreateEmployee(employeeDto);
                     if (result > 0)
@@ -95,7 +96,7 @@ namespace Demo.Presentation.Controllers
             if (id is null) return BadRequest();
             var employee = _employeeService.GetEmployeeById(id.Value);
             if (employee is null) return NotFound();
-            return View(new CreateEditViewModel()
+            return View( new CreateEditViewModel()
             {
                 Name = employee.Name,
                 Address = employee.Address,
@@ -107,7 +108,8 @@ namespace Demo.Presentation.Controllers
                 HiringDate = employee.HiringDate,
                 Gender = Enum.Parse<Gender>(employee.Gender),
                 EmployeeType = Enum.Parse<EmployeeType>(employee.EmployeeType),
-                DepartmentId = employee.DepartmentId
+                DepartmentId = employee.DepartmentId,
+                //Image = employee.Image
             });
         }
 
@@ -132,7 +134,8 @@ namespace Demo.Presentation.Controllers
                         Salary = employeeVM.Salary,
                         IsActive= employeeVM.IsActive,
                         HiringDate= employeeVM.HiringDate,
-                        DepartmentId = employeeVM.DepartmentId
+                        DepartmentId = employeeVM.DepartmentId,
+                        Image = employeeVM.Image
                     };
                     var result = _employeeService.UpdateEmployee(employeeDto);
                     if (result > 0)

@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Demo.DataAccess.Models.EmployeeModule;
 using Demo.DataAccess.Models.Shared;
+using Microsoft.AspNetCore.Http;
 
 namespace Demo.BusinessLogic.DataTrasferObjects.Employee
 {
@@ -36,5 +37,6 @@ namespace Demo.BusinessLogic.DataTrasferObjects.Employee
         [Display(Name = "Employee Type")]
         public EmployeeType EmployeeType { get; set; }
         public int? DepartmentId { get; set; }
+        public IFormFile? Image { get; set; }
     }
 }

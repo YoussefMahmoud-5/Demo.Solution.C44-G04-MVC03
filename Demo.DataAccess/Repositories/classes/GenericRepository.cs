@@ -44,22 +44,19 @@ namespace Demo.DataAccess.Repositories.classes
             return _applicationContext.Set<TEntity>().Where(predicate).ToList();
         }
         // Add
-        public int Add(TEntity entity)
+        public void Add(TEntity entity)
         {
             _applicationContext.Set<TEntity>().Add(entity);
-            return _applicationContext.SaveChanges();
         }
         // Update
-        public int Update(TEntity entity)
+        public void Update(TEntity entity)
         {
             _applicationContext.Set<TEntity>().Update(entity);
-            return _applicationContext.SaveChanges();
         }
         // Remove
-        public int Remove(TEntity entity)
+        public void Remove(TEntity entity)
         {
             _applicationContext.Set<TEntity>().Remove(entity);
-            return _applicationContext.SaveChanges();
         }
 
     }

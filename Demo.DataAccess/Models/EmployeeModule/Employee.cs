@@ -8,7 +8,7 @@ namespace Demo.DataAccess.Models.EmployeeModule
     public class Employee : BaseEntity
     {
         public string Name { get; set; } = null!;
-        public int Age { get; set; }
+        public int? Age { get; set; }
         public string? Address { get; set; }
         public bool IsActive { get; set; }
         public decimal Salary { get; set; }
@@ -22,5 +22,6 @@ namespace Demo.DataAccess.Models.EmployeeModule
 
         public int? DepartmentId { get; set; }
         public virtual Department? Department { get; set; }
+        public string? Image { get; set; }
     }
 }

@@ -2,6 +2,7 @@
 using System.Reflection.Metadata.Ecma335;
 using System.Runtime;
 using System.Runtime.InteropServices;
+using Microsoft.AspNetCore.Http;
 
 namespace Demo.BusinessLogic.DataTrasferObjects.Employee
 {
@@ -26,5 +27,6 @@ namespace Demo.BusinessLogic.DataTrasferObjects.Employee
         public int? DepartmentId { get; set; }
         [Display(Name="Department")]
         public string? DepartmentName { get; set; }
+        public string? Image { get; set; }
     }
 }
