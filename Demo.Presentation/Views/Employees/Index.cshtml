@@ -50,7 +50,7 @@
                         <i class ="fa @(employee.IsActive ? "fa-solid fa-circle-check text-success" : "fa-times-circle text-danger")"></i>
                     </td>
                     
-                     <partial name="_ButtonsPartialView" model="employee.Id" />
+                     <partial name="_ButtonsPartialView" model="employee.Id.ToString()" />
 
 
                     <td>

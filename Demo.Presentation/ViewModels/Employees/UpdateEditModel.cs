@@ -15,8 +15,8 @@ namespace Demo.Presentation.ViewModels.Employees
         public string? Email { get; set; }
         public string? PhoneNumber { get; set; }
         public DateOnly HiringDate { get; set; }
-        public string Gender { get; set; } = null!;
-        public string EmployeeType { get; set; } = null!;
+        public Gender Gender { get; set; } 
+        public EmployeeType EmployeeType { get; set; } 
         public int CreatedBy { get; set; }
         public DateTime? CreatedOn { get; set; }
         public int LastModifiedBy { get; set; }
@@ -25,6 +25,6 @@ namespace Demo.Presentation.ViewModels.Employees
         public int? DepartmentId { get; set; }
         [Display(Name = "Department")]
         public string? DepartmentName { get; set; }
-        public IFormFile? Image { get; set; }
+        public string? Image { get; set; }
     }
 }

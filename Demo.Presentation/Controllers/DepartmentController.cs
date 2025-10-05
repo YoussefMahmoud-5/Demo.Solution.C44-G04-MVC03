@@ -2,10 +2,12 @@
 using Demo.BusinessLogic.DataTrasferObjects.Department;
 using Demo.BusinessLogic.Services.Interfaces;
 using Demo.Presentation.ViewModels.Departments;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Demo.Presentation.Controllers
 {
+    [Authorize]
     public class DepartmentController : Controller
     {
         private IDepartmentService _departmentService;

@@ -50,7 +50,7 @@
                     <td>@Html.DisplayFor(d => department.DateOfCreate)</td>
 
                     @* @Html.Partial("_ButtonsPartialView",department.Id) *@
-                    <partial name="_ButtonsPartialView" model="department.Id"/>
+                    <partial name="_ButtonsPartialView" model="department.Id.ToString()"/>
 
                     <td>
                         @* <a class="btn btn-danger" asp-action="Delete" asp-route-id="@department.Id">
