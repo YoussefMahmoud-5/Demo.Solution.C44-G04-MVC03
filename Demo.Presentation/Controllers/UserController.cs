@@ -3,6 +3,7 @@ using Demo.Presentation.ViewModels.Account;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace Demo.Presentation.Controllers
 {
@@ -16,34 +17,37 @@ namespace Demo.Presentation.Controllers
             _userManager = userManager;
         }
         #region Index
-        public IActionResult Index(string? SearchInput)
+        public async Task<IActionResult> Index(string? SearchInput)
         {
+            // 1️⃣ هات كل المستخدمين الأول
+            var query = _userManager.Users.AsQueryable();
+
+            if (!string.IsNullOrEmpty(SearchInput))
+            {
+                query = query.Where(u => u.NormalizedEmail.Contains(SearchInput.ToUpper()));
+            }
+
+            var usersList = await query.ToListAsync();
+
+            // 2️⃣ بعدين لف عليهم وجيب الـ Roles لكل واحد
             var users = new List<UserViewModel>();
-            if (string.IsNullOrEmpty(SearchInput))
+            foreach (var u in usersList)
             {
-                users = _userManager.Users.Select(U => new UserViewModel()
+                var roles = await _userManager.GetRolesAsync(u);
+
+                users.Add(new UserViewModel
                 {
-                    Id = U.Id,
-                    FirstName = U.FirstName,
-                    LastName = U.LastName,
-                    Email = U.Email,
-                    Roles = _userManager.GetRolesAsync(U).Result
-                }).ToList();
+                    Id = u.Id,
+                    FirstName = u.FirstName,
+                    LastName = u.LastName,
+                    Email = u.Email,
+                    Roles = roles
+                });
             }
-            else
-            {
-                users = _userManager.Users.Where(U => U.NormalizedEmail.Contains(SearchInput.ToUpper()))
-                    .Select(U => new UserViewModel()
-                    {
-                        Id = U.Id,
-                        FirstName = U.FirstName,
-                        LastName = U.LastName,
-                        Email = U.Email,
-                        Roles = _userManager.GetRolesAsync(U).Result
-                    }).ToList();
-            }
+
             return View(users);
         }
+
         #endregion
 
         #region Details

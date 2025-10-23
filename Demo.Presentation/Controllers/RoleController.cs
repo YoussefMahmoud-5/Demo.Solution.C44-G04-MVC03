@@ -6,7 +6,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Demo.Presentation.Controllers
 {
-    [Authorize]
     public class RoleController : Controller
     {
         private readonly RoleManager<IdentityRole> _roleManager;
@@ -72,7 +71,7 @@ namespace Demo.Presentation.Controllers
             return View(viewModel);
         }
         #endregion
-
+  
         #region Details
         public IActionResult Details(string? id, string viewname = "Details")
         {
@@ -153,7 +152,7 @@ namespace Demo.Presentation.Controllers
         #endregion
 
         #region AddOrDeleteUsers
-        public IActionResult AddOrDeleteUsers(string? roleId)
+        public IActionResult AddOrRemoveUsers(string? roleId)
         {
             if (roleId is null) return BadRequest();
             var role = _roleManager.FindByIdAsync(roleId).Result;
@@ -185,7 +184,7 @@ namespace Demo.Presentation.Controllers
             return View(usersInRole);
         }
         [HttpPost]
-        public IActionResult AddOrDeleteUsers([FromRoute] string? roleId, List<UserInRoleViewModel> users)
+        public IActionResult AddOrRemoveUsers(string? roleId, List<UserInRoleViewModel> users)
         {
             if (roleId is null) return BadRequest();
 
@@ -197,7 +196,7 @@ namespace Demo.Presentation.Controllers
                 IdentityResult result = null;
                 foreach (var user in users)
                 {
-                    var appUser = _userManager.FindByIdAsync(roleId).Result;
+                    var appUser = _userManager.FindByIdAsync(user.UserId).Result;
                     if (appUser is not null)
                     {
                         if (user.IsSelected && !_userManager.IsInRoleAsync(appUser, role.Name).Result)
