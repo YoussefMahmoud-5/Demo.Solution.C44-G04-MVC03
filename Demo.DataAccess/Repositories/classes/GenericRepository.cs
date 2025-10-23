@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 using Demo.DataAccess.Data.Contexts;
@@ -30,27 +31,33 @@ namespace Demo.DataAccess.Repositories.classes
         {
             if (withTracking)
             {
-                return _applicationContext.Set<TEntity>().Where(T => T.IsDelete != false).ToList();
+                return _applicationContext.Set<TEntity>().Where(T => T.IsDelete != true).ToList();
             }
-            return _applicationContext.Set<TEntity>().Where(T => T.IsDelete != false).AsNoTracking().ToList();
+            return _applicationContext.Set<TEntity>().Where(T => T.IsDelete != true).AsNoTracking().ToList();
+        }
+        public IEnumerable<TResult> GetAll<TResult>(Expression<Func<TEntity, TResult>> selector)
+        {
+            return _applicationContext.Set<TEntity>().Where(E => E.IsDelete != true).Select(selector).ToList();
+        }
+        public IEnumerable<TEntity> GetAll(Expression<Func<TEntity,bool>> predicate)
+        {
+            return _applicationContext.Set<TEntity>().Where(predicate).ToList();
         }
         // Add
-        public int Add(TEntity entity)
+        public void Add(TEntity entity)
         {
             _applicationContext.Set<TEntity>().Add(entity);
-            return _applicationContext.SaveChanges();
         }
         // Update
-        public int Update(TEntity entity)
+        public void Update(TEntity entity)
         {
             _applicationContext.Set<TEntity>().Update(entity);
-            return _applicationContext.SaveChanges();
         }
         // Remove
-        public int Remove(TEntity entity)
+        public void Remove(TEntity entity)
         {
             _applicationContext.Set<TEntity>().Remove(entity);
-            return _applicationContext.SaveChanges();
         }
+
     }
 }

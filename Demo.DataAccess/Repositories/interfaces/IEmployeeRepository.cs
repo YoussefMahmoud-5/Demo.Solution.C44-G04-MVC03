@@ -8,12 +8,8 @@ using Demo.DataAccess.Models.EmployeeModule;
 
 namespace Demo.DataAccess.Repositories.interfaces
 {
-    public interface IEmployeeRepository
+    public interface IEmployeeRepository :IGenericRopository<Employee>
     {
-        int Add(Employee employee);
-        IEnumerable<Employee> GetAll(bool withTracking = false);
-        Employee? GetById(int id);
-        int Remove(Employee employee);
-        int Update(Employee employee);
+
     }
 }

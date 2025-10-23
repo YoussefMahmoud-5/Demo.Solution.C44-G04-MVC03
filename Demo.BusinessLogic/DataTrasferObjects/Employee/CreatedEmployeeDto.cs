@@ -2,11 +2,14 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 using System.Threading.Tasks;
+using Castle.DynamicProxy;
 using Demo.DataAccess.Data.Migrations;
 using Demo.DataAccess.Models.EmployeeModule;
 using Demo.DataAccess.Models.Shared;
+using Microsoft.AspNetCore.Http;
 
 namespace Demo.BusinessLogic.DataTrasferObjects.Employee
 {
@@ -35,5 +38,8 @@ namespace Demo.BusinessLogic.DataTrasferObjects.Employee
         public Gender Gender { get; set; }
         [Display(Name = "Employee Type")]
         public EmployeeType EmployeeType { get; set; }
+        [Display(Name = "Department")]
+        public int? DepartmentId { get; set; }
+        public IFormFile? Image { get; set; }
     }
 }
